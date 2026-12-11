@@ -1,7 +1,11 @@
 # Personal Task and Priority Manager
-# Commit 1: AI_BASE_BUILD
+# Commit 2: FEATURE_HISTORY
+
+from pathlib import Path
 
 tasks = []
+
+history_file = Path(__file__).with_name("completed_tasks.txt")
 
 priorities = {
     1: "High",
@@ -50,12 +54,43 @@ def view_tasks():
         print(f"{index}. {name} - {priority} Priority")
 
 
+def complete_task():
+    if not tasks:
+        print("No tasks available to complete.")
+        return
+
+    view_tasks()
+
+    try:
+        number = int(input("Enter the task number to complete: "))
+
+        if number < 1 or number > len(tasks):
+            print("Invalid task number.")
+            return
+
+        task = tasks[number - 1]
+
+        with open(history_file, "a", encoding="utf-8") as file:
+            file.write(task["name"] + "\n")
+
+        tasks.pop(number - 1)
+
+        print("Task completed and saved to history!")
+
+    except ValueError:
+        print("Please enter a valid number.")
+
+    except OSError:
+        print("Unable to save task history.")
+
+
 def main():
     while True:
         print("\n--- Personal Task Manager ---")
         print("1. Add a task")
         print("2. View all tasks")
-        print("3. Exit")
+        print("3. Complete a task")
+        print("4. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -66,6 +101,9 @@ def main():
             view_tasks()
 
         elif choice == "3":
+            complete_task()
+
+        elif choice == "4":
             print("Goodbye!")
             break
 
