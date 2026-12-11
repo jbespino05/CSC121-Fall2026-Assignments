@@ -9,6 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import math
 
 folder = Path(__file__).resolve().parent
 database = folder / "beam_calculations.db"
@@ -109,13 +110,30 @@ def display_results(reaction_a, reaction_b,
     print(f"Maximum Shear: {max_shear:.2f} kip")
     print(f"Maximum Moment: {max_moment:.2f} kip-ft")
 
+# Validate numerical user inputs
+def get_positive_number(prompt):
+    while True:
+        try:
+            value = float(input(prompt))
+
+            if not math.isfinite(value):
+                print("Error: Please enter a finite number.")
+
+            elif value <= 0:
+                print("Error: Please enter a number greater than zero.")
+
+            else:
+                return value
+
+        except ValueError:
+            print("Error: Please enter a valid number.")
 
 # Concentrated load at midspan
 def point_load():
     print("\n--- Concentrated Load at Midspan ---")
 
-    length = float(input("Enter beam length (ft): "))
-    load = float(input("Enter concentrated load (kip): "))
+    length = get_positive_number("Enter beam length (ft): ")
+    load = get_positive_number("Enter concentrated load (kip): ")
 
     reaction_a = load / 2
     reaction_b = load / 2
@@ -137,8 +155,8 @@ def point_load():
 def distributed_load():
     print("\n--- Uniformly Distributed Load ---")
 
-    length = float(input("Enter beam length (ft): "))
-    load = float(input("Enter distributed load (kip/ft): "))
+    length = get_positive_number("Enter beam length (ft): ")
+    load = get_positive_number("Enter distributed load (kip/ft): ")
 
     reaction_a = load * length / 2
     reaction_b = load * length / 2
