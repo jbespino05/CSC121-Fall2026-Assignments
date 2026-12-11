@@ -1,5 +1,5 @@
 # Personal Task and Priority Manager
-# Commit 2: FEATURE_HISTORY
+# Commit 3: LOGIC_REFINEMENT
 
 from pathlib import Path
 
@@ -84,13 +84,24 @@ def complete_task():
         print("Unable to save task history.")
 
 
+def what_is_next():
+    for task in tasks:
+        if task["priority"] == 1:
+            print("\n--- Recommended Next Task ---")
+            print(f"{task['name']} - High Priority")
+            return
+
+    print("Great job! You have no high-priority tasks remaining. Keep up the good work!")
+
+
 def main():
     while True:
         print("\n--- Personal Task Manager ---")
         print("1. Add a task")
         print("2. View all tasks")
         print("3. Complete a task")
-        print("4. Exit")
+        print("4. What is next?")
+        print("5. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -104,6 +115,9 @@ def main():
             complete_task()
 
         elif choice == "4":
+            what_is_next()
+
+        elif choice == "5":
             print("Goodbye!")
             break
 
